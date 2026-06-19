@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Street Food Truck</title>
+
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <div class="logo">
+
+      <i class="fa-solid fa-utensils"></i>
+
+      <div>
+        <h1>Street Food Truck</h1>
+        <p>Sabor de rua, qualidade gourmet</p>
+      </div>
+
+    </div>
+
+    <div class="header-buttons">
+
+      <button class="orders-btn">
+        <i class="fa-regular fa-clipboard"></i>
+        Pedidos
+      </button>
+
+      <button class="cart-btn" onclick="openCart()">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        Carrinho
+
+        <span id="cart-count">0</span>
+
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="title-area">
+
+      <h2>Nosso Cardápio</h2>
+
+      <p>
+        Escolha seus pratos favoritos e adicione ao carrinho
+      </p>
+
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products-grid" id="products-grid"></div>
+
+  </main>
+
+  <!-- CART MODAL -->
+  <div class="cart-modal" id="cart-modal">
+
+    <div class="cart-content">
+
+      <div class="cart-header">
+
+        <h2>
+          <i class="fa-regular fa-clipboard"></i>
+          Seu Pedido
+        </h2>
+
+        <button class="close-btn" onclick="closeCart()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+      </div>
+
+      <!-- ITEMS -->
+      <div id="cart-items"></div>
+
+      <!-- FOOTER -->
+      <div class="cart-footer">
+
+        <div class="cart-total">
+
+          <span>Total:</span>
+
+          <strong id="cart-total">
+            R$ 0.00
+          </strong>
+
+        </div>
+
+        <button
+          class="finish-btn"
+          onclick="finishOrder()"
+        >
+          Finalizar Pedido
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ORDERS MODAL -->
+  <div class="orders-modal" id="orders-modal">
+
+    <div class="orders-content">
+
+      <div class="orders-header">
+
+        <h2>Pedidos Concluídos</h2>
+
+        <button
+          class="close-btn"
+          onclick="closeOrders()"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+      </div>
+
+      <div class="filter-area">
+
+        <select
+          id="filterOrders"
+          onchange="renderOrders()"
+        >
+
+          <option value="recent">
+            Mais Recentes
+          </option>
+
+          <option value="old">
+            Mais Antigos
+          </option>
+
+          <option value="az">
+            Nome A-Z
+          </option>
+
+          <option value="payment">
+            Forma de Pagamento
+          </option>
+
+        </select>
+
+      </div>
+
+      <div id="orders-list"></div>
+
+    </div>
+
+  </div>
+  
+  <!-- CHECKOUT MODAL -->
+
+  <div class="checkout-modal" id="checkout-modal">
+
+   <div class="checkout-content">
+
+    <div class="checkout-header">
+
+      <h2>Finalizar Pedido</h2>
+
+      <button
+        class="close-btn"
+        onclick="closeCheckout()"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+    </div>
+
+    <div class="checkout-body">
+
+      <label>Nome *</label>
+
+      <input
+        type="text"
+        id="customerName"
+        placeholder="Digite seu nome"
+      >
+
+      <label>CPF (Opcional)</label>
+
+      <input
+      type="text"
+      id="customerCPF"
+      placeholder="000.000.000-00"
+      maxlength="14"
+      autocomplete="off"
+      />
+
+      <label>Consumo</label>
+
+      <div class="checkout-options">
+
+        <button
+          type="button"
+          class="option-btn consumption active"
+          data-value="Local"
+        >
+          🍽️ Local
+        </button>
+
+        <button
+          type="button"
+          class="option-btn consumption"
+          data-value="Para Viagem"
+        >
+          🛍️ Para Viagem
+        </button>
+
+      </div>
+
+      <label>Pagamento</label>
+
+      <div class="payment-list">
+
+        <button
+          type="button"
+          class="option-btn payment active"
+          data-value="Cartão"
+        >
+          💳 Cartão
+        </button>
+
+        <button
+          type="button"
+          class="option-btn payment"
+          data-value="PIX"
+        >
+          📱 PIX
+        </button>
+
+        <button
+          type="button"
+          class="option-btn payment"
+          data-value="Dinheiro"
+        >
+          💵 Dinheiro
+        </button>
+
+      </div>
+
+      <div class="checkout-total">
+
+        <span>Total:</span>
+
+        <strong id="checkout-total">
+          R$ 0,00
+        </strong>
+
+      </div>
+
+      <button
+        class="finish-btn"
+        onclick="confirmCheckout()"
+      >
+        Confirmar Pedido
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- INGREDIENTS MODAL -->
+<div id="ingredients-modal" class="modal-overlay">
+
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h2 id="ingredients-title">Ingredientes</h2>
+
+      <button class="close-btn" onclick="closeIngredients()">
+        ✕
+      </button>
+    </div>
+
+    <p class="modal-subtitle">
+      Selecione os ingredientes que deseja remover
+    </p>
+
+    <div id="ingredients-list" class="ingredients-list"></div>
+
+    <button class="confirm-btn" onclick="confirmIngredients()">
+      Confirmar
+    </button>
+
+  </div>
+
+</div>
+
+<h2>
+  <i class="fa-regular fa-clipboard"></i>
+  Pedidos Concluídos
+  <span id="orders-count">0</span>
+</h2>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
